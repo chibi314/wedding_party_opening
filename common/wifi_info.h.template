@@ -1,0 +1,14 @@
+#ifndef WIFI_INFO
+#define WIFI_INFO
+
+// input your own WiFi config
+
+namespace wifi_info {
+static constexpr const char* SSID = "FIXME";
+static constexpr const char* PASSWORD = "FIXME";
+static constexpr const char* ROVER_IP = "FIXME";
+static constexpr int ROVER_PORT = FIXME;
+static constexpr const char* GATEWAY_IP = "FIXME";
+};
+
+#endif
