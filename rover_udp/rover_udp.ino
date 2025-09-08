@@ -77,6 +77,7 @@ void loop() {
       int vel_y_raw = -(y1 - 2048);
       int vel_w_raw = -(x2 - 2048);
 
+      int vel_x = constrain(vel_x_raw / 16, -127, 127);
       int vel_y = constrain(vel_y_raw / 16, -127, 127);
       int vel_w = constrain(-vel_x_raw / 64, -127, 127);
 
