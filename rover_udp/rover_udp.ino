@@ -42,6 +42,14 @@ void setup() {
   g_roverc.setServoAngle(1, 10);
 }
 
+static int deadzone(const int value, const int deadzone_max) {
+  if (abs(value) < deadzone_max) {
+    return 0;
+  } else {
+    return value;
+  }
+}
+
 void loop() {
   int packetSize = g_udp.parsePacket();
   if (packetSize) {
@@ -71,11 +79,13 @@ void loop() {
 
       int vel_x = constrain(vel_x_raw / 16, -127, 127);
       int vel_y = constrain(vel_y_raw / 16, -127, 127);
-      int vel_w = constrain(vel_w_raw / 64, -127, 127);
+      int vel_w = constrain(-vel_x_raw / 64, -127, 127);
 
       g_roverc.setSpeed(vel_x, vel_y, vel_w);
 
       Serial.printf("%d, %d, %d\n", vel_x, vel_y, vel_w);
+      const float battery_voltage = M5.Power.getBatteryVoltage() / 1000.0;  // mV → V
+      Serial.printf("%f V\n", battery_voltage);
 
       if (b1 == 0) {
         g_roverc.setServoAngle(0, 80);
